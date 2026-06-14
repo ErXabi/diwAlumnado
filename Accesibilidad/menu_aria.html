@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Menú accesible animado</title>
+<link rel="stylesheet" href="css/menu_aria.css">
+
+
+</head>
+<body>
+
+<h1>Menú accesible con animación</h1>
+
+<button 
+    class="menu-button"
+    aria-expanded="false" 
+    aria-controls="submenu">
+    🌐 Menú principal
+</button>
+
+<ul id="submenu" hidden data-open="false">
+    <li><a href="#">🏠 Inicio</a></li>
+    <li><a href="#">📚 Servicios</a></li>
+    <li><a href="#">📞 Contacto</a></li>
+    <li><a href="#">🎓 Formación</a></li>
+</ul>
+
+<script>
+const btn = document.querySelector(".menu-button");
+const submenu = document.getElementById("submenu");
+
+btn.addEventListener("click", () => {
+    const expanded = btn.getAttribute("aria-expanded") === "true";
+    
+    // Cambia el estado accesible
+    btn.setAttribute("aria-expanded", !expanded);
+    
+    // Oculta/muestra accesiblemente
+    submenu.hidden = expanded;
+
+    // Controla la animación mediante atributo personalizado
+    submenu.dataset.open = expanded ? "false" : "true";
+
+    // Mueve el foco al primer elemento cuando se abre
+    if (!expanded) {
+        const firstLink = submenu.querySelector("a");
+        firstLink.focus();
+    }
+});
+</script>
+
+</body>
+</html>
